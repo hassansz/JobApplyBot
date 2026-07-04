@@ -11,9 +11,16 @@ class SearchController:
 
     def search(self):
 
+        keyword = self.page.keyword.get().strip()
+
+        location = self.page.location.get().strip()
+
         self.page.clear_jobs()
 
-        jobs = self.service.search_demo_jobs()
+        jobs = self.service.search_jobs(
+            keyword,
+            location
+        )
 
         for job in jobs:
 

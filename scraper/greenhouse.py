@@ -5,15 +5,17 @@ from models.job import Job
 
 class GreenhouseScraper:
 
-    def search(self, company: str):
+    BASE_URL = "https://boards-api.greenhouse.io/v1/boards"
+
+    def search(self, company):
 
         jobs = []
 
-        url = f"https://boards-api.greenhouse.io/v1/boards/{company}/jobs"
+        url = f"{self.BASE_URL}/{company}/jobs"
 
         try:
 
-            response = requests.get(url, timeout=15)
+            response = requests.get(url, timeout=10)
 
             if response.status_code != 200:
                 return jobs
@@ -22,17 +24,12 @@ class GreenhouseScraper:
 
             for item in data.get("jobs", []):
 
-                location = ""
-
-                if item.get("location"):
-                    location = item["location"].get("name", "")
-
                 jobs.append(
 
                     Job(
                         title=item.get("title", ""),
-                        company=company.capitalize(),
-                        location=location,
+                        company=company.title(),
+                        location=item.get("location", {}).get("name", ""),
                         source="Greenhouse",
                         status="New",
                         url=item.get("absolute_url", "")
@@ -42,6 +39,6 @@ class GreenhouseScraper:
 
         except Exception as e:
 
-            print(e)
+            print("Greenhouse:", e)
 
         return jobs

@@ -1,29 +1,15 @@
-from scraper.greenhouse import GreenhouseScraper
+from manager.search_manager import SearchManager
 
 
 class JobService:
 
     def __init__(self):
 
-        self.greenhouse = GreenhouseScraper()
+        self.manager = SearchManager()
 
-    def search_demo_jobs(self):
+    def search_jobs(self, keyword, location):
 
-        companies = [
-
-            "openai",
-            "stripe",
-            "notion"
-        ]
-
-        jobs = []
-
-        for company in companies:
-
-            jobs.extend(
-
-                self.greenhouse.search(company)
-
-            )
-
-        return jobs
+        return self.manager.search(
+            keyword,
+            location
+        )
