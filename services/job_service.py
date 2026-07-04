@@ -1,14 +1,29 @@
-from database.crud import JobCRUD
+from scraper.greenhouse import GreenhouseScraper
 
 
 class JobService:
 
-    @staticmethod
-    def save(job):
+    def __init__(self):
 
-        return JobCRUD.add_job(job)
+        self.greenhouse = GreenhouseScraper()
 
-    @staticmethod
-    def all():
+    def search_demo_jobs(self):
 
-        return JobCRUD.get_jobs()
+        companies = [
+
+            "openai",
+            "stripe",
+            "notion"
+        ]
+
+        jobs = []
+
+        for company in companies:
+
+            jobs.extend(
+
+                self.greenhouse.search(company)
+
+            )
+
+        return jobs

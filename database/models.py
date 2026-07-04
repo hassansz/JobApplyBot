@@ -1,8 +1,6 @@
 from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy import Column
-from sqlalchemy import Integer
-from sqlalchemy import String
-from sqlalchemy import Text
+from sqlalchemy.orm import Mapped
+from sqlalchemy.orm import mapped_column
 
 
 class Base(DeclarativeBase):
@@ -13,20 +11,18 @@ class Job(Base):
 
     __tablename__ = "jobs"
 
-    id = Column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
 
-    title = Column(String)
+    title: Mapped[str]
 
-    company = Column(String)
+    company: Mapped[str]
 
-    location = Column(String)
+    location: Mapped[str]
 
-    salary = Column(String)
+    source: Mapped[str]
 
-    description = Column(Text)
+    status: Mapped[str]
 
-    url = Column(String, unique=True)
-
-    source = Column(String)
-
-    status = Column(String, default="New")
+    url: Mapped[str]
