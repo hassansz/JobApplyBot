@@ -1,3 +1,4 @@
+
 annotated-doc==0.0.4
 annotated-types==0.7.0
 anyio==4.14.0
@@ -39,3 +40,4 @@ typing_extensions==4.15.0
 tzdata==2026.2
 urllib3==2.7.0
 win32_setctime==1.2.0
+pytest
