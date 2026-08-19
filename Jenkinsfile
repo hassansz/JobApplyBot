@@ -12,7 +12,7 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 bat '"%PYTHON%" -m pip install --upgrade pip'
-                bat '"%PYTHON%" -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install --retries 5 --timeout 120 -r requirements.txt'
             }
         }
         stage('Run Tests') {
