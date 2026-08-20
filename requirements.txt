@@ -40,3 +40,4 @@ tzdata==2026.2
 urllib3==2.7.0
 win32_setctime==1.2.0
 pytest
+pyinstaller

@@ -1,32 +1,43 @@
 pipeline {
+
     agent any
-    environment {
-        PYTHON = 'C:\\Users\\hassan\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
-    }
+
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
+
         stage('Install Dependencies') {
             steps {
-                bat '"%PYTHON%" -m pip install --upgrade pip'
-                bat '"%PYTHON%" -m pip install --retries 5 --timeout 120 -r requirements.txt'
+                bat 'py -m pip install --upgrade pip'
+                bat 'py -m pip install -r requirements.txt'
             }
         }
+
         stage('Run Tests') {
             steps {
-                bat '"%PYTHON%" -m pytest'
+                bat 'py -m pytest'
+            }
+        }
+
+        stage('Build EXE') {
+            steps {
+                bat 'pyinstaller --noconfirm --clean --onedir --name JobApplyBot app.py'
             }
         }
     }
+
     post {
+
         success {
-            echo 'JobApplyBot CI PASSED'
+            echo 'JobApplyBot CI/CD PASSED'
         }
+
         failure {
-            echo 'JobApplyBot CI FAILED'
+            echo 'JobApplyBot CI/CD FAILED'
         }
     }
 }
