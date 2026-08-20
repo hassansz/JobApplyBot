@@ -1,6 +1,11 @@
 venv/
-.env
+.venv/
 __pycache__/
 *.pyc
+.env
+.pytest_cache/
 logs/
-data/jobs.db
+*.log
+dist/
+build/
+*.spec
