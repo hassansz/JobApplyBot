@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        PYTHON = 'C:\\Users\\hassan\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+        PYTHON = 'C:\\Users\\hassan\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
     }
     stages {
         stage('Checkout') {
