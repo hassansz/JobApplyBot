@@ -2,6 +2,10 @@ pipeline {
 
     agent any
 
+    environment {
+        PYTHON = 'C:\\Users\\hassan\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -10,22 +14,29 @@ pipeline {
             }
         }
 
+        stage('Check Python') {
+            steps {
+                bat '"%PYTHON%" --version'
+                bat '"%PYTHON%" -c "import sys; print(sys.executable)"'
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
-                bat 'py -m pip install --upgrade pip'
-                bat 'py -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install --upgrade pip'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'py -m pytest'
+                bat '"%PYTHON%" -m pytest'
             }
         }
 
         stage('Build EXE') {
             steps {
-                bat 'pyinstaller --noconfirm --clean --onedir --name JobApplyBot app.py'
+                bat '"%PYTHON%" -m PyInstaller --noconfirm --clean --onedir --name JobApplyBot app.py'
             }
         }
     }
