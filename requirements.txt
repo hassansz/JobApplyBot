@@ -16,7 +16,7 @@ markdown-it-py==4.2.0
 markdownify==0.13.1
 mdurl==0.1.2
 # numpy==1.26.4
-pandas==3.0.3
+pandas==2.2.3
 playwright==1.60.0
 pydantic==2.13.4
 pydantic_core==2.46.4
