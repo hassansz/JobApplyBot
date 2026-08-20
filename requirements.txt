@@ -13,7 +13,7 @@ httpx==0.28.1
 idna==3.18
 loguru==0.7.3
 markdown-it-py==4.2.0
-markdownify==1.2.2
+markdownify==0.13.1
 mdurl==0.1.2
 # numpy==1.26.4
 pandas==3.0.3
